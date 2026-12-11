@@ -120,6 +120,19 @@ class MarketplaceApp:
 
 MARKETPLACE_APPS: Tuple[MarketplaceApp, ...] = (
     MarketplaceApp(
+        id="thermal-diagnostic",
+        name="Thermal Diagnostic",
+        tagline="Live temperatures, power and fan speeds of a TT-QuietBox 2, with a run report.",
+        category="Diagnostics",
+        kind=AppKind.GUIDE,
+        # Reads the box's fan and board sensors and the cards directly, so it is
+        # a small service the user installs on the machine rather than a
+        # container launched here. It needs no model and no gateway key.
+        docs_url=THERMAL_DIAGNOSTIC_REPO_URL,
+        # Where the installed service serves its page.
+        default_host_port=8644,
+    ),
+    MarketplaceApp(
         id="open-webui",
         name="Open WebUI",
         tagline="Full-featured chat interface with conversation history and RAG.",
@@ -327,19 +340,6 @@ MARKETPLACE_APPS: Tuple[MarketplaceApp, ...] = (
             "Embeddings come from its built-in Transformers provider; both can be "
             "changed under Settings → Providers."
         ),
-    ),
-    MarketplaceApp(
-        id="thermal-diagnostic",
-        name="Thermal Diagnostic",
-        tagline="Live temperatures, power and fan speeds of a TT-QuietBox 2, with a run report.",
-        category="Diagnostics",
-        kind=AppKind.GUIDE,
-        # Reads the box's fan and board sensors and the cards directly, so it is
-        # a small service the user installs on the machine rather than a
-        # container launched here. It needs no model and no gateway key.
-        docs_url=THERMAL_DIAGNOSTIC_REPO_URL,
-        # Where the installed service serves its page.
-        default_host_port=8644,
     ),
 )
 
