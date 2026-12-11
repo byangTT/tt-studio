@@ -691,11 +691,25 @@ test.describe("apps marketplace", () => {
 
   test("a guide app with no page of its own keeps Connect and is never probed", async ({
     page,
+    baseURL,
   }) => {
-    await openApps(page);
+    // Anything the page asks of another port on this host is a probe: nothing
+    // else here would. Only the guide app is listed, so no launched app's probe
+    // can be taken for it.
+    const ownPort = new URL(baseURL!).port;
+    const probes: string[] = [];
+    page.on("request", (request) => {
+      const { hostname, port } = new URL(request.url());
+      if (hostname === "localhost" && port !== ownPort) {
+        probes.push(request.url());
+      }
+    });
+    const guideApp = APPS.find((app) => app.id === "claude-code")!;
+    await openApps(page, { apps: [guideApp] });
     const guide = card(page, "Claude Code");
 
     await expect(guide.getByRole("button", { name: "Connect" })).toBeVisible();
     await expect(guide.getByRole("link", { name: "Open" })).toHaveCount(0);
+    expect(probes).toEqual([]);
   });
 });
