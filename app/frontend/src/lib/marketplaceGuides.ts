@@ -393,6 +393,39 @@ python3 thermal-diagnostic.pyz uninstall-service`,
   ],
 });
 
+// Funtest Studio runs on the machine itself and is not a client of the gateway,
+// so its guide is how to start it and where its page is.
+// PLACEHOLDER: the image is not published yet, and the options below have not
+// been run on a TT-QuietBox 2. Confirm both before the entry ships.
+const buildFuntestStudioGuide = ({ pageUrl }: GuideContext): Guide => ({
+  title: "Set up Funtest Studio",
+  intro:
+    "Funtest Studio runs on the TT-QuietBox 2 and checks its hardware. Start it once on the box; it then starts with the machine.",
+  snippets: [
+    {
+      label: "Start it",
+      language: "bash",
+      code: `docker run -d --name funtest-studio --restart unless-stopped \\
+  --privileged --pid host -v /lib/modules:/lib/modules:ro \\
+  -p 8770:8080 -v funtest_studio_data:/data \\
+  ghcr.io/tenstorrent/funtest-studio:latest`,
+      note: "Run this on the TT-QuietBox 2. The checks talk to the cards directly, so it runs with full access to the machine.",
+    },
+    {
+      label: "Open it",
+      language: "text",
+      code: pageUrl ?? "http://<tt-studio-host>:8770/",
+      note: "Once it answers, this card shows Open. Some checks reset the cards: stop deployed models before a run.",
+    },
+    {
+      label: "Check or remove",
+      language: "bash",
+      code: `docker ps --filter name=funtest-studio
+docker rm -f funtest-studio`,
+    },
+  ],
+});
+
 export const GUIDE_BUILDERS: Record<string, (ctx: GuideContext) => Guide> = {
   dify: buildDifyGuide,
   ragflow: buildRagflowGuide,
@@ -400,4 +433,5 @@ export const GUIDE_BUILDERS: Record<string, (ctx: GuideContext) => Guide> = {
   opencode: buildOpenCodeGuide,
   openclaw: buildOpenClawGuide,
   "thermal-diagnostic": buildThermalDiagnosticGuide,
+  "funtest-studio": buildFuntestStudioGuide,
 };

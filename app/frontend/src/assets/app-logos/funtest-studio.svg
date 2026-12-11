@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Funtest Studio</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A395FF" />
+      <stop offset="1" stop-color="#6450E8" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#plate)" />
+  <g fill="#FFFFFF">
+    <polygon points="107.5,148.9 181.8,106.0 330.2,191.7 256.0,234.6 181.8,191.7 181.8,277.4 107.5,234.6" />
+    <polygon points="330.2,106.0 404.5,148.9 404.5,234.6 330.2,277.4" />
+    <polygon points="181.8,277.4 256.0,320.3 330.2,277.4 330.2,363.1 256.0,406.0 181.8,363.1" />
+  </g>
+</svg>

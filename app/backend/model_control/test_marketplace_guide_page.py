@@ -86,3 +86,12 @@ class TestRegistryPorts:
         payload = serialize_app(app, [])
         assert payload["host_port"] == 8644
         assert payload["open_path"] == "/"
+
+    def test_funtest_studio_is_a_guide_app_with_a_page(self):
+        app = get_app("funtest-studio")
+        assert app is not None
+        assert app.kind is AppKind.GUIDE
+        assert app.default_host_port == 8770
+        payload = serialize_app(app, [])
+        assert payload["host_port"] == 8770
+        assert payload["open_path"] == "/"

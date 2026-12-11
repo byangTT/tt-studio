@@ -712,4 +712,35 @@ test.describe("apps marketplace", () => {
     await expect(guide.getByRole("link", { name: "Open" })).toHaveCount(0);
     expect(probes).toEqual([]);
   });
+
+  test("Funtest Studio's guide says how to start it and where its page is", async ({
+    page,
+  }) => {
+    await page.route("http://localhost:8770/**", (route) =>
+      route.abort("connectionrefused")
+    );
+    await openApps(page, {
+      apps: [
+        {
+          ...INSTALLED_APP,
+          id: "funtest-studio",
+          name: "Funtest Studio",
+          category: "Diagnostics",
+          host_port: 8770,
+        },
+      ],
+    });
+    const installed = card(page, "Funtest Studio");
+
+    await installed.getByRole("button", { name: "Set up" }).click();
+
+    const dialog = page.getByRole("dialog", { name: /Set up Funtest Studio/ });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog
+        .getByText("docker run -d --name funtest-studio", { exact: false })
+        .first()
+    ).toBeVisible();
+    await expect(dialog.getByText("http://localhost:8770/")).toBeVisible();
+  });
 });

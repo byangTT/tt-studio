@@ -8,7 +8,7 @@ import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from "../constants";
 
 // A logo that is already a finished app icon (its own plate and corners) fills
 // the tile; a mark sits on the white tile.
-const FULL_TILE_LOGOS = new Set(["thermal-diagnostic"]);
+const FULL_TILE_LOGOS = new Set(["thermal-diagnostic", "funtest-studio"]);
 
 /** An app's logo, or its category's icon until it has one. */
 export function AppLogo({

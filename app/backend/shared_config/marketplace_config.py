@@ -35,6 +35,10 @@ RESERVED_HOST_PORTS = frozenset({3000, 4000, 8000, 8001, 8002, 8080, 8111})
 # entry ships -- the setup guide builds the download link from it.
 THERMAL_DIAGNOSTIC_REPO_URL = "https://github.com/tenstorrent/REPLACE-ME-thermal-diagnostic"
 
+# PLACEHOLDER: Funtest Studio's customer documentation page does not exist yet.
+# Replace this one value with its real address before the entry ships.
+FUNTEST_STUDIO_DOCS_URL = "https://github.com/tenstorrent/REPLACE-ME-funtest-studio"
+
 
 class AppKind(str, Enum):
     CONTAINER = "container"
@@ -131,6 +135,19 @@ MARKETPLACE_APPS: Tuple[MarketplaceApp, ...] = (
         docs_url=THERMAL_DIAGNOSTIC_REPO_URL,
         # Where the installed service serves its page.
         default_host_port=8644,
+    ),
+    MarketplaceApp(
+        id="funtest-studio",
+        name="Funtest Studio",
+        tagline="Check the hardware of a TT-QuietBox 2 and send the results to Tenstorrent support.",
+        category="Diagnostics",
+        kind=AppKind.GUIDE,
+        # Its checks talk to the cards and reset them, which a container launched
+        # from here is not allowed to do, so the user starts it on the machine
+        # themselves. It needs no model and no gateway key.
+        docs_url=FUNTEST_STUDIO_DOCS_URL,
+        # Where it serves its page.
+        default_host_port=8770,
     ),
     MarketplaceApp(
         id="open-webui",
