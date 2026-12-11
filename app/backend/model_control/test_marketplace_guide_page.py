@@ -22,6 +22,7 @@ from shared_config.marketplace_config import (
     RESERVED_HOST_PORTS,
     AppKind,
     MarketplaceApp,
+    get_app,
 )
 
 from model_control.marketplace_utils import serialize_app
@@ -76,3 +77,12 @@ class TestRegistryPorts:
             if app.kind is AppKind.GUIDE and app.default_host_port:
                 assert app.default_host_port not in RESERVED_HOST_PORTS, app.id
                 assert app.default_host_port not in APP_PORT_RANGE, app.id
+
+    def test_thermal_diagnostic_is_a_guide_app_with_a_page(self):
+        app = get_app("thermal-diagnostic")
+        assert app is not None
+        assert app.kind is AppKind.GUIDE
+        assert app.default_host_port == 8644
+        payload = serialize_app(app, [])
+        assert payload["host_port"] == 8644
+        assert payload["open_path"] == "/"

@@ -614,13 +614,13 @@ test.describe("apps marketplace", () => {
   // a guide entry that names its port.
   const INSTALLED_APP = {
     ...baseApp,
-    id: "a-service",
-    name: "A Service",
-    tagline: "Installed on the machine.",
-    category: "Code",
+    id: "thermal-diagnostic",
+    name: "Thermal Diagnostic",
+    tagline: "Temperatures, power and fans of the box.",
+    category: "Diagnostics",
     kind: "guide",
     status: "guide",
-    docs_url: "https://example.com/a-service",
+    docs_url: "https://example.com/thermal-diagnostic",
     host_port: 8644,
     open_path: "/",
   };
@@ -632,7 +632,7 @@ test.describe("apps marketplace", () => {
       route.fulfill({ status: 200, contentType: "text/html", body: "ok" })
     );
     await openApps(page, { apps: [INSTALLED_APP] });
-    const installed = card(page, "A Service");
+    const installed = card(page, "Thermal Diagnostic");
 
     await expect(installed.getByRole("link", { name: "Open" })).toHaveAttribute(
       "href",
@@ -660,7 +660,7 @@ test.describe("apps marketplace", () => {
       route.abort("connectionrefused")
     );
     await openApps(page, { apps: [INSTALLED_APP] });
-    const installed = card(page, "A Service");
+    const installed = card(page, "Thermal Diagnostic");
 
     await expect(
       installed.getByText("Setup guide", { exact: true })
@@ -668,9 +668,25 @@ test.describe("apps marketplace", () => {
     await expect(installed.getByRole("link", { name: "Open" })).toHaveCount(0);
     await expect(installed.getByText("isn't reachable")).toHaveCount(0);
 
+    await installed.getByRole("button", { name: "Set up" }).click();
+
+    const dialog = page.getByRole("dialog", {
+      name: /Set up Thermal Diagnostic/,
+    });
+    await expect(dialog).toBeVisible();
     await expect(
-      installed.getByRole("button", { name: "Set up" })
+      dialog.getByText(
+        /https:\/\/example\.com\/thermal-diagnostic\/releases\/latest\/download\/thermal-diagnostic\.pyz/
+      )
     ).toBeVisible();
+    await expect(
+      dialog
+        .getByText("python3 thermal-diagnostic.pyz install-service", {
+          exact: false,
+        })
+        .first()
+    ).toBeVisible();
+    await expect(dialog.getByText("http://localhost:8644/")).toBeVisible();
   });
 
   test("a guide app with no page of its own keeps Connect and is never probed", async ({

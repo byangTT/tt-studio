@@ -30,6 +30,11 @@ APP_PORT_RANGE = range(3080, 3100)
 # backend, inference-api, docker-control-service, agent, ChromaDB.
 RESERVED_HOST_PORTS = frozenset({3000, 4000, 8000, 8001, 8002, 8080, 8111})
 
+# PLACEHOLDER: the repository Thermal Diagnostic's release file is published from
+# does not exist yet. Replace this one value with its real address before the
+# entry ships -- the setup guide builds the download link from it.
+THERMAL_DIAGNOSTIC_REPO_URL = "https://github.com/tenstorrent/REPLACE-ME-thermal-diagnostic"
+
 
 class AppKind(str, Enum):
     CONTAINER = "container"
@@ -322,6 +327,19 @@ MARKETPLACE_APPS: Tuple[MarketplaceApp, ...] = (
             "Embeddings come from its built-in Transformers provider; both can be "
             "changed under Settings → Providers."
         ),
+    ),
+    MarketplaceApp(
+        id="thermal-diagnostic",
+        name="Thermal Diagnostic",
+        tagline="Live temperatures, power and fan speeds of a TT-QuietBox 2, with a run report.",
+        category="Diagnostics",
+        kind=AppKind.GUIDE,
+        # Reads the box's fan and board sensors and the cards directly, so it is
+        # a small service the user installs on the machine rather than a
+        # container launched here. It needs no model and no gateway key.
+        docs_url=THERMAL_DIAGNOSTIC_REPO_URL,
+        # Where the installed service serves its page.
+        default_host_port=8644,
     ),
 )
 

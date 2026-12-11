@@ -8,6 +8,7 @@ import {
   Document,
   Globe,
   Grid,
+  Monitor,
 } from "@tenstorrent/vesper/icons";
 import type { StatusIndicatorState } from "@tenstorrent/vesper/status-indicator";
 import type { MarketplaceApp } from "@/src/api/marketplaceApis";
@@ -33,6 +34,7 @@ export const CATEGORY_ICONS: Record<string, IconComponent> = {
   Code: Document,
   Automation: AIAgent,
   Search: Globe,
+  Diagnostics: Monitor,
 };
 
 export const DEFAULT_CATEGORY_ICON: IconComponent = Grid;

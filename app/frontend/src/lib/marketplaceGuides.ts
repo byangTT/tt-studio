@@ -360,10 +360,44 @@ Model name       <your deployed embedding model's name>`,
   };
 };
 
+// Thermal Diagnostic is a service installed on the machine itself, not a client
+// of the gateway, so its guide is how to install it and where its page is.
+const buildThermalDiagnosticGuide = ({
+  docsUrl,
+  pageUrl,
+}: GuideContext): Guide => ({
+  title: "Set up Thermal Diagnostic",
+  intro:
+    "Thermal Diagnostic runs as a small service on the TT-QuietBox 2 and reads its sensors directly. Install it once on the box; it then starts with the machine.",
+  snippets: [
+    {
+      label: "Download and install",
+      language: "bash",
+      code: `curl -fL -o thermal-diagnostic.pyz ${docsUrl}/releases/latest/download/thermal-diagnostic.pyz
+python3 thermal-diagnostic.pyz install-service --show   # lists what it would set up; changes nothing
+python3 thermal-diagnostic.pyz install-service`,
+      note: "Run these on the TT-QuietBox 2. The install asks for sudo: it adds the sensor tools the box lacks and the service that starts at boot.",
+    },
+    {
+      label: "Open it",
+      language: "text",
+      code: pageUrl ?? "http://<tt-studio-host>:8644/",
+      note: "Once the service answers, this card shows Open.",
+    },
+    {
+      label: "Check or remove",
+      language: "bash",
+      code: `python3 thermal-diagnostic.pyz status
+python3 thermal-diagnostic.pyz uninstall-service`,
+    },
+  ],
+});
+
 export const GUIDE_BUILDERS: Record<string, (ctx: GuideContext) => Guide> = {
   dify: buildDifyGuide,
   ragflow: buildRagflowGuide,
   "claude-code": buildClaudeCodeGuide,
   opencode: buildOpenCodeGuide,
   openclaw: buildOpenClawGuide,
+  "thermal-diagnostic": buildThermalDiagnosticGuide,
 };
