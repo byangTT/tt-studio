@@ -145,7 +145,10 @@ export function AppCard({
           <Typography
             as="h3"
             variant="label-lg-bold"
-            className="truncate text-vesper-text-primary"
+            // The label style sets the line as tall as its letters and `truncate`
+            // clips at the box, so a "g" or "y" lost its tail. The padding gives the
+            // tail room inside the clip; the negative margin keeps the row's height.
+            className="truncate py-[0.15em] -my-[0.15em] text-vesper-text-primary"
           >
             {app.name}
           </Typography>
