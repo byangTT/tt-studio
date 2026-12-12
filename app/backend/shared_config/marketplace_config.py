@@ -126,7 +126,7 @@ MARKETPLACE_APPS: Tuple[MarketplaceApp, ...] = (
     MarketplaceApp(
         id="thermal-diagnostic",
         name="Thermal Diagnostic",
-        tagline="Live temperatures, power and fan speeds of a TT-QuietBox 2, with a run report.",
+        tagline="Deep dive into the thermal performance of a TT-QuietBox 2, with a report for Tenstorrent support.",
         category="Diagnostics",
         kind=AppKind.GUIDE,
         # Reads the box's fan and board sensors and the cards directly, so it is
