@@ -393,14 +393,14 @@ python3 thermal-diagnostic.pyz uninstall-service`,
   ],
 });
 
-// Funtest Studio runs on the machine itself and is not a client of the gateway,
+// F/T runs on the machine itself and is not a client of the gateway,
 // so its guide is how to start it and where its page is.
 // PLACEHOLDER: the image is not published yet, and the options below have not
 // been run on a TT-QuietBox 2. Confirm both before the entry ships.
 const buildFuntestStudioGuide = ({ pageUrl }: GuideContext): Guide => ({
-  title: "Set up Funtest Studio",
+  title: "Set up F/T",
   intro:
-    "Funtest Studio runs on the TT-QuietBox 2 and checks its hardware. Start it once on the box; it then starts with the machine.",
+    "F/T runs on the TT-QuietBox 2 and checks its hardware. Start it once on the box; it then starts with the machine.",
   snippets: [
     {
       label: "Start it",

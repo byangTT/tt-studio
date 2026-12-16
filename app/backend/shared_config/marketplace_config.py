@@ -35,7 +35,7 @@ RESERVED_HOST_PORTS = frozenset({3000, 4000, 8000, 8001, 8002, 8080, 8111})
 # entry ships -- the setup guide builds the download link from it.
 THERMAL_DIAGNOSTIC_REPO_URL = "https://github.com/tenstorrent/REPLACE-ME-thermal-diagnostic"
 
-# PLACEHOLDER: Funtest Studio's customer documentation page does not exist yet.
+# PLACEHOLDER: F/T's customer documentation page does not exist yet.
 # Replace this one value with its real address before the entry ships.
 FUNTEST_STUDIO_DOCS_URL = "https://github.com/tenstorrent/REPLACE-ME-funtest-studio"
 
@@ -138,7 +138,7 @@ MARKETPLACE_APPS: Tuple[MarketplaceApp, ...] = (
     ),
     MarketplaceApp(
         id="funtest-studio",
-        name="Funtest Studio",
+        name="F/T",
         tagline="Check the hardware of a TT-QuietBox 2 and send the results to Tenstorrent support.",
         category="Diagnostics",
         kind=AppKind.GUIDE,

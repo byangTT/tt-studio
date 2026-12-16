@@ -713,7 +713,7 @@ test.describe("apps marketplace", () => {
     expect(probes).toEqual([]);
   });
 
-  test("Funtest Studio's guide says how to start it and where its page is", async ({
+  test("F/T's guide says how to start it and where its page is", async ({
     page,
   }) => {
     await page.route("http://localhost:8770/**", (route) =>
@@ -724,17 +724,17 @@ test.describe("apps marketplace", () => {
         {
           ...INSTALLED_APP,
           id: "funtest-studio",
-          name: "Funtest Studio",
+          name: "F/T",
           category: "Diagnostics",
           host_port: 8770,
         },
       ],
     });
-    const installed = card(page, "Funtest Studio");
+    const installed = card(page, "F/T");
 
     await installed.getByRole("button", { name: "Set up" }).click();
 
-    const dialog = page.getByRole("dialog", { name: /Set up Funtest Studio/ });
+    const dialog = page.getByRole("dialog", { name: /Set up F\/T/ });
     await expect(dialog).toBeVisible();
     await expect(
       dialog
